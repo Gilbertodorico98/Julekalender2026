@@ -2,7 +2,11 @@
 export type DoorContent = { emoji: string; title: string; text: string }
 
 export const DOOR_CONTENT: Record<number, DoorContent> = {
-  1: { emoji: '🎄', title: 'Velkommen!', text: 'Julekalenderen er skudt i gang. 23 låger tilbage.' },
+  1: {
+    emoji: '❤️',
+    title: 'Hjerternes fest',
+    text: 'Glædelig 1. december skat. Julen er hjerternes fest. Du kan derfor forvente søde noter, tjenester, minder og spiselige ting de næste 24 dage ❤️',
+  },
   2: { emoji: '🍪', title: 'Småkagetid', text: 'Vaniljekranse smager bedst, når dejen har hvilet natten over.' },
   3: { emoji: '🕯️', title: 'Kalenderlys', text: 'Husk at brænde lyset ned til 3-tallet i dag.' },
   4: { emoji: '🧦', title: 'Julesokker', text: 'Hvad kalder man en nisse med solbriller? En cool-nisse.' },
