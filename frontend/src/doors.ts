@@ -10,7 +10,7 @@ export const DOOR_CONTENT: Record<number, DoorContent> = {
   2: {
     emoji: '💌',
     title: '3 ting jeg elsker ved dig',
-    text: 'Dit humør, din moderkærlighed og din perfekte krop.',
+    text: 'Din humor, Din perfekte krop, Din kærlighed og omsorg ❤️',
   },
   3: { emoji: '🕯️', title: 'Kalenderlys', text: 'Husk at brænde lyset ned til 3-tallet i dag.' },
   4: { emoji: '🧦', title: 'Julesokker', text: 'Hvad kalder man en nisse med solbriller? En cool-nisse.' },
