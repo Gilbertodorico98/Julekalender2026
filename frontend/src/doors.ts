@@ -7,7 +7,11 @@ export const DOOR_CONTENT: Record<number, DoorContent> = {
     title: 'Hjerternes fest',
     text: 'Glædelig 1. december skat. Julen er hjerternes fest. Du kan derfor forvente søde noter, tjenester, minder og spiselige ting de næste 24 dage ❤️',
   },
-  2: { emoji: '🍪', title: 'Småkagetid', text: 'Vaniljekranse smager bedst, når dejen har hvilet natten over.' },
+  2: {
+    emoji: '💌',
+    title: '3 ting jeg elsker ved dig',
+    text: 'Dit humør, din moderkærlighed og din perfekte krop.',
+  },
   3: { emoji: '🕯️', title: 'Kalenderlys', text: 'Husk at brænde lyset ned til 3-tallet i dag.' },
   4: { emoji: '🧦', title: 'Julesokker', text: 'Hvad kalder man en nisse med solbriller? En cool-nisse.' },
   5: { emoji: '❄️', title: 'Snefnug', text: 'Intet snefnug har seks helt ens arme. Hver eneste er unik.' },
