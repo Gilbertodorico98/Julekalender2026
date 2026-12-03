@@ -120,10 +120,10 @@ test('d. 5. dec: låge 1-5 kan åbnes, låge 6 ikke, og åbne låger huskes', as
   await expect(door(page, /^Åbn Låge 5$/)).toHaveClass(/door--today/)
 
   await press(page, /^Åbn Låge 3$/)
-  const opened = door(page, /^Låge 3: Kalenderlys/)
+  const opened = door(page, /^Låge 3: Dagens gave/)
   await expect(opened).toBeVisible()
   const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('Husk at brænde lyset ned til 3-tallet i dag.')
+  await expect(dialog).toContainText('10 minutters massage! Indløs den, når du har lyst.')
   await pressButton(page, 'Luk')
   await expect(dialog).toHaveCount(0)
 
@@ -137,16 +137,16 @@ test('d. 5. dec: låge 1-5 kan åbnes, låge 6 ikke, og åbne låger huskes', as
   await snap(page, '5-dec-laage-3-aabnet')
 
   await page.reload()
-  await expect(door(page, /^Låge 3: Kalenderlys/)).toBeVisible()
+  await expect(door(page, /^Låge 3: Dagens gave/)).toBeVisible()
 })
 
-test('d. 10. dec: gaven vises i popup, kan lukkes og vises igen', async ({ page }) => {
+test('d. 10. dec: låge 3-gaven vises i popup, kan lukkes og vises igen', async ({ page }) => {
   await page.clock.install({ time: cph('2026-12-10T12:00:00') })
   await page.goto('./')
 
-  await press(page, /^Åbn Låge 10$/)
+  await press(page, /^Åbn Låge 3$/)
   const dialog = page.getByRole('dialog')
-  await expect(dialog).toContainText('Låge 10')
+  await expect(dialog).toContainText('Låge 3')
   await expect(dialog).toContainText('10 minutters massage! Indløs den, når du har lyst.')
   await expect(page.getByRole('button', { name: 'Luk' })).toBeFocused()
 
@@ -164,10 +164,27 @@ test('d. 10. dec: gaven vises i popup, kan lukkes og vises igen', async ({ page 
   await expect(dialog).toHaveCount(0)
 
   // Tryk på den åbne låge viser gaven igen, og Escape lukker.
-  await press(page, /^Låge 10: Dagens gave/)
+  await press(page, /^Låge 3: Dagens gave/)
   await expect(dialog).toContainText('10 minutters massage!')
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
+})
+
+test('d. 10. dec: låge 5-24 er tomme og åbner uden popup', async ({ page }) => {
+  await page.clock.install({ time: cph('2026-12-10T12:00:00') })
+  await page.goto('./')
+
+  await press(page, /^Åbn Låge 10$/)
+  const opened = door(page, /^Låge 10 er åben og tom$/)
+  await expect(opened).toHaveClass(/door--open/)
+  await expect(opened.locator('.door__front')).toBeHidden({ timeout: 3000 })
+  await page.waitForTimeout(1000)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+
+  await press(page, /^Låge 10 er åben og tom$/)
+  await page.waitForTimeout(1000)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await snap(page, '10-dec-tom-laage')
 })
 
 test('åbnede låger har intet afskåret indhold', async ({ page }) => {
@@ -389,7 +406,7 @@ test.describe('master-visning', () => {
     await expect(door(page, /^Åbn /)).toHaveCount(28)
     await snap(page, 'master')
 
-    await press(page, /^Åbn Låge 10$/)
+    await press(page, /^Åbn Låge 3$/)
     await expect(page.getByRole('dialog')).toContainText('10 minutters massage!')
     await pressButton(page, 'Luk')
 
@@ -398,7 +415,7 @@ test.describe('master-visning', () => {
       master: localStorage.getItem('julekalender2026-opened-master'),
     }))
     expect(stored.family, 'familiens låger er urørte').toBeNull()
-    expect(stored.master).toBe('[10]')
+    expect(stored.master).toBe('[3]')
   })
 
   test('"Vis som dato" viser låsningen på en bestemt dag', async ({ page }) => {
@@ -417,7 +434,7 @@ test.describe('master-visning', () => {
     await page.goto('./')
     await press(page, /^Åbn Låge 3$/)
     await pressButton(page, 'Luk')
-    await expect(door(page, /^Låge 3: Kalenderlys/)).toBeVisible()
+    await expect(door(page, /^Låge 3: Dagens gave/)).toBeVisible()
 
     await pressButton(page, 'Luk alle låger igen')
     await expect(door(page, /^Åbn Låge 3$/)).toBeVisible()

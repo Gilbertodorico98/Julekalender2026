@@ -68,7 +68,9 @@ export function Door({
       }}
       aria-label={
         isOpen
-          ? `${name}: ${content.title}. Vis igen`
+          ? content.title
+            ? `${name}: ${content.title}. Vis igen`
+            : `${name} er åben og tom`
           : isUnlocked
             ? `Åbn ${name}`
             : `${name} er låst indtil ${opensOn}`

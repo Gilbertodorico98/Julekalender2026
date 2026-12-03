@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
-import { ADVENT_CONTENT, DOOR_CONTENT, DOOR_ORDER, type DoorContent } from './doors'
+import { ADVENT_CONTENT, DOOR_CONTENT, DOOR_ORDER, isEmptyDoor, type DoorContent } from './doors'
 import { Door } from './Door'
 import { DoorDialog } from './DoorDialog'
 import { CodeDialog } from './CodeDialog'
@@ -224,9 +224,13 @@ export default function App({ master = false }: { master?: boolean }) {
               isToday={day === unlocked}
               onOpen={() => {
                 days.open(day)
+                // En tom låge åbner bare, uden popup.
+                if (isEmptyDoor(DOOR_CONTENT[day])) return setMessage(null)
                 show(`Låge ${day}`, DOOR_CONTENT[day], true)
               }}
-              onShow={() => show(`Låge ${day}`, DOOR_CONTENT[day], false)}
+              onShow={() => {
+                if (!isEmptyDoor(DOOR_CONTENT[day])) show(`Låge ${day}`, DOOR_CONTENT[day], false)
+              }}
               onLocked={() => setMessage(`Tålmodighed! Låge ${day} åbner d. ${day}. december.`)}
             />
           )
